@@ -11,11 +11,12 @@ Le code que les OS d'Indos ont en commun, un dossier par brique. Une brique est 
 
 ## Copier une brique
 
-Une brique se copie par son adresse GitHub, à un commit, dans le dossier `brique/` du domaine qui s'en sert, et le fichier `ORIGINE` dit d'où elle vient :
+Une brique se copie par son adresse GitHub, à un commit nommé en entier (40 caractères : GitHub ne sert pas un commit abrégé), dans le dossier `brique/` du domaine qui s'en sert, et le fichier `ORIGINE` dit d'où elle vient :
 
 ```bash
-npx --yes giget@3.3.2 gh:ind-os/briques/courrier#<commit> serveur/courrier/brique --force-clean
-echo 'gh:ind-os/briques/courrier#<commit>' > serveur/courrier/brique/ORIGINE
+COMMIT=$(git ls-remote https://github.com/ind-os/briques main | cut -f1)
+npx --yes giget@3.3.2 gh:ind-os/briques/courrier#$COMMIT serveur/courrier/brique --force-clean
+echo "gh:ind-os/briques/courrier#$COMMIT" > serveur/courrier/brique/ORIGINE
 ```
 
 Le même geste, à un commit plus récent, reprend la brique : `git diff` montre alors ce qui change, et ce que l'OS avait changé dans sa copie, à garder ou non. Le README de chaque brique dit les paquets npm à ajouter à l'OS.
