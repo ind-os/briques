@@ -10,15 +10,20 @@
     "test": "node --test architecture.test.ts \"*/**/*.test.ts\""
   },
   "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.5.0",
     "html-to-text": "10.0.1",
     "imapflow": "2.12.4",
+    "jose": "6.3.1",
     "nodemailer": "10.6.7"
   },
   "devDependencies": {
     "@types/html-to-text": "9.0.4",
     "@types/node": "24.19.2",
     "@types/nodemailer": "8.0.2",
+    "@types/pg": "8.23.1",
     "imapkit": "6.4.1",
+    "pg": "8.23.1",
     "smtp-server": "3.21.12",
     "typescript": "7.0.2"
   }

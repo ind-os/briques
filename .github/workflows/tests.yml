@@ -1,5 +1,5 @@
 # Le contrôle tests de chaque PR, que main exige avant une fusion : GitHub vérifie les types et joue les essais de chaque
-# brique, et la forme du dépôt.
+# brique, et la forme du dépôt, sur un Postgres à lui pour les briques qui gardent un état.
 name: Tests
 
 on:
@@ -12,6 +12,17 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

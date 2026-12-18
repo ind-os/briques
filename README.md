@@ -19,19 +19,25 @@ npx --yes giget@3.3.2 gh:ind-os/briques/courrier#$COMMIT serveur/courrier/brique
 echo "gh:ind-os/briques/courrier#$COMMIT" > serveur/courrier/brique/ORIGINE
 ```
 
+Une brique qui garde un état porte ses migrations dans `<brique>/migrations/`, chacune nommée `<brique>-<numéro>-<objet>.sql` : l'OS les joue après les siennes, chacune une fois, sous son nom. Un OS qui tenait ces tables avant la brique écrit une migration à lui qui les amène à la forme de la brique, en gardant leurs lignes, et note comme jouée la migration de la brique qu'elle remplace.
+
 Le même geste, à un commit plus récent, reprend la brique : `git diff` montre alors ce qui change, et ce que l'OS avait changé dans sa copie, à garder ou non. Le README de chaque brique dit les paquets npm à ajouter à l'OS.
 
 Une copie que l'OS a changée et qui sert à d'autres revient ici par une PR, puis chaque OS la reprend au nouveau commit.
 
 ## Travailler
 
-`npm install`, puis `npm run build` vérifie les types et `npm test` joue les essais de chaque brique et la forme du dépôt (`architecture.test.ts`) : une brique n'importe que ses fichiers, Node et des paquets npm, et ne nomme rien d'un OS. Les essais tournent sans OS ni base.
+`npm install`, puis `npm run build` vérifie les types et `npm test` joue les essais de chaque brique et la forme du dépôt (`architecture.test.ts`) : une brique n'importe que ses fichiers, Node et des paquets npm, et ne nomme rien d'un OS. Les essais tournent sans OS ; ceux d'une brique qui garde un état créent leur base jetable sur le Postgres du poste, et sont passés sans lui.
 
 ## Les briques
 
 ### `courrier`
 
 Les gestes d'une messagerie sur une boîte e-mail, par ses serveurs IMAP et SMTP : chercher, lire, une pièce jointe, un brouillon, envoyer, répondre, transférer, marquer, déplacer, la corbeille, les dossiers. Elle reçoit l'accès de la boîte (identifiant, mot de passe, deux serveurs) ; l'OS garde à qui est la boîte, son mot de passe chiffré, qui peut envoyer, d'où viennent et où vont les pièces, et les fonctions qu'il décrit. Son [README](courrier/README.md) le détaille, sur l'exemple de Boulimos.
+
+### `mcp`
+
+Le serveur MCP d'un OS et l'OAuth qui l'ouvre à un client comme Claude : l'enregistrement du client ou son document, l'autorisation, le code avec PKCE, les jetons, les émetteurs de confiance et `/mcp`. Elle garde ses tables, `mcp_*`, et reçoit les outils de l'OS, l'appel d'un outil, et qui est derrière chaque sujet ; l'OS garde ses personnes, la page d'autorisation, l'écran des connexions et ses fonctions décrites. Son [README](mcp/README.md) le détaille, sur l'exemple de Boulimos.
 
 ## Candidates
 
