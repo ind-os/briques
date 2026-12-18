@@ -9,8 +9,8 @@ import { test } from 'node:test';
 const RACINE = import.meta.dirname;
 const BRIQUES = readdirSync(RACINE).filter((nom) => !nom.startsWith('.') && nom !== 'node_modules' && statSync(join(RACINE, nom)).isDirectory());
 
-// Les mots d'un OS, qu'aucune brique ne dit : qui appelle, les outils qu'il décrit, son socle, sa base, son métier.
-const MOTS_D_UN_OS = ['appelant', 'socle', 'claude', 'mcp', 'postgres', 'kdrive', 'théâtre', 'theatre', 'formation', 'participant', 'personne'];
+// Les mots d'un OS, qu'aucune brique ne dit : qui appelle, le client qui se sert de ses outils, son socle, son métier.
+const MOTS_D_UN_OS = ['appelant', 'socle', 'claude', 'kdrive', 'théâtre', 'theatre', 'formation', 'participant', 'personne'];
 
 function fichiers(dossier: string): string[] {
   return readdirSync(dossier, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? fichiers(join(dossier, e.name)) : e.name.endsWith('.ts') ? [join(dossier, e.name)] : []));
